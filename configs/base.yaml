@@ -1,0 +1,30 @@
+# Shared training conditions. Identical for EVERY model and strategy (the brief requires this).
+# Experiment files only set: model, strategy, fraction, seed, fold.
+#
+# Data: 873 photos, 125 of them held out for testing, the others in
+# 5 folds, balanced to 500 training images per class and fold with augmented copies
+# (scripts/augment_dataset.py).
+
+data_root: data/raw
+splits_csv: data/splits_aug.csv   # photos + augmented copies
+aug_root: data/augmented
+checkpoint_dir: checkpoints
+results_dir: results/runs
+
+cache_dir: data/cache
+
+image_size: 224
+batch_size: 32
+num_workers: 4
+
+epochs: 50               # scratch_cnn: 100, set by run_experiments.ps1
+patience: 10             # early stopping on validation loss (scratch_cnn: 20)
+optimizer: adamw
+lr_head: 1.0e-3          # new classification head (and the whole net for scratch_cnn)
+lr_backbone: 1.0e-4      # pretrained layers that are unfrozen
+weight_decay: 1.0e-4
+scheduler: cosine
+amp: true                # mixed precision, used only on GPU
+class_weights: false     # not needed: every class has 500 training images per fold
+
+partial_unfreeze_fraction: 0.3   # share of parameter tensors unfrozen in `partial`

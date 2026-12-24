@@ -1,0 +1,7 @@
+model: resnext101
+strategy: full
+fraction: 1.0
+seed: 0
+fold: 1
+epochs: 50
+patience: 10

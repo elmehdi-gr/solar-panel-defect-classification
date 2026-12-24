@@ -1,0 +1,7 @@
+model: convnext_base
+strategy: full
+fraction: 1
+seed: 2
+fold: 0
+epochs: 50
+patience: 10

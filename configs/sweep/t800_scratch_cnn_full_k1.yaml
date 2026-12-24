@@ -1,0 +1,10 @@
+model: scratch_cnn
+strategy: full
+fraction: 1.0
+seed: 0
+fold: 1
+epochs: 100
+patience: 20
+splits_csv: data/splits_aug_t800.csv
+results_dir: results/sweep/t800
+checkpoint_dir: checkpoints/sweep/t800

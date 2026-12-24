@@ -1,0 +1,7 @@
+model: swin_base
+strategy: extract
+fraction: 1.0
+seed: 0
+fold: 1
+epochs: 50
+patience: 10

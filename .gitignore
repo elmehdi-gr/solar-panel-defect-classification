@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dataset and generated images: download the photos from Kaggle (see README.md)
+data/raw/
+data/cache/
+data/augmented/
+
+# Model weights: too large for GitHub (334 MB per ConvNeXt checkpoint)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# LaTeX build files (results/logs/*.log are kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

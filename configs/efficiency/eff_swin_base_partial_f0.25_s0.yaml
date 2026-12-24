@@ -1,0 +1,7 @@
+model: swin_base
+strategy: partial
+fraction: 0.25
+seed: 0
+fold: 0
+epochs: 50
+patience: 10
