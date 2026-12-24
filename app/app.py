@@ -1,14 +1,21 @@
-"""Web app: upload a solar panel photo -> predicted condition + Grad-CAM heatmap.
+"""Demo app: upload a solar panel photo -> predicted condition + Grad-CAM heatmap, and a check that
+tells whether the photo is already in the dataset.
 
-Run from the project root (.venv active):
-    pip install gradio
+Run from the repository root (.venv active):
     python app/app.py
 
 Default model: ConvNeXt-Base, full fine-tuning, fold 0 (5-fold mean test macro-F1
 0.919 +- 0.008; this checkpoint scores 0.920 accuracy on the 125 test images).
 Use another checkpoint with:  $env:PV_CHECKPOINT="checkpoints/<run_id>.pt"
+
+Duplicate check: every upload is compared with the dataset photos (data/splits.csv, data/raw) using
+a perceptual hash that survives resizing, re-saving, 90-degree rotations and mirroring. If the photo
+is already in the dataset, the app says whether the model was trained on it (not a fair test) or it
+is a test image (a fair test). The first start indexes the photos (~1 min), then the index is cached.
+Without the photos in data/raw the app still predicts, and says that the check is off.
 """
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +27,7 @@ import torch  # noqa: E402
 from PIL import Image, ImageOps  # noqa: E402
 
 from src.data import get_transforms  # noqa: E402
+from src.dataset_lookup import DatasetIndex, describe  # noqa: E402
 from src.gradcam import explain  # noqa: E402
 from src.models import load_checkpoint  # noqa: E402
 
@@ -31,6 +39,26 @@ model, meta = load_checkpoint(CKPT, device)
 CLASSES, SIZE, NAME = meta["class_names"], meta["image_size"], meta["model"]
 transform = get_transforms(SIZE, train=False)
 print(f"Loaded {NAME} ({meta['strategy']}) from {CKPT} on {device}")
+
+# fold the checkpoint was trained for (run ids end in _k<fold>): its validation fold is not trained on
+_fold = re.search(r"_k(\d+)\.pt$", CKPT)
+try:
+    index = DatasetIndex(ckpt_fold=int(_fold.group(1)) if _fold else 0)
+    print(f"Duplicate check ready: {int(index.valid.sum())} of {len(index.df)} dataset photos indexed")
+except Exception as e:  # the app still works without the dataset, just without the check
+    index = None
+    print(f"WARNING: duplicate check off ({type(e).__name__}: {e})")
+
+
+def duplicate_note(img, predicted: str) -> str:
+    """What the duplicate check found, always shown so that a missing check is never silent."""
+    if index is None:
+        return ("⚠️ **Duplicate check off:** the dataset photos are not in `data/raw`, so the app cannot "
+                "tell whether this photo was used for training.")
+    missing = len(index.df) - int(index.valid.sum())
+    partial = (f" ({missing} of the {len(index.df)} dataset photos are missing from `data/raw` and were "
+               "not compared.)") if missing else ""
+    return (describe(index.lookup(img), predicted) or "✅ This photo was not found in the dataset.") + partial
 
 
 def prepare(img: Image.Image):
@@ -59,7 +87,7 @@ def predict(img):
     if probs[top] < LOW_CONF:
         msg += ("\n\n⚠️ Low confidence. The photo may be unclear, or show something "
                 "outside the 6 classes the model knows.")
-    msg += cam_note
+    msg = duplicate_note(img, CLASSES[top]) + "\n\n" + msg + cam_note
     return {c: float(p) for c, p in zip(CLASSES, probs)}, overlay, msg
 
 

@@ -1,9 +1,9 @@
 """Is an uploaded photo already in the dataset? Used by app/app.py.
 
-Every real photo listed in data/splits.csv gets the same 8-variant perceptual hash that
-make_splits.py uses for near-duplicate detection (src/imghash.py), so a re-saved, resized,
-rotated or mirrored copy of a dataset photo is found too. The hashes are computed once and
-cached in data/cache/app_hash_index.npz (rebuilt automatically when splits.csv changes).
+Every photo listed in data/splits.csv gets a perceptual hash of its 8 rotated / mirrored variants
+(src/imghash.py), so a re-saved, resized, rotated or mirrored copy of a dataset photo is found too.
+The hashes are computed once and cached in data/cache/app_hash_index.npz. The cache is rebuilt when
+splits.csv changes, and is only kept when every photo was found in data/raw.
 
 What a match means for the model in the app (trained on fold `ckpt_fold`):
   test        never used for training or model selection -> a fair test
@@ -43,17 +43,21 @@ class DatasetIndex:
         hashes = None
         if cache.exists():
             z = np.load(cache, allow_pickle=False)
-            if str(z["key"]) == key and len(z["hashes"]) == len(df):
+            # an all-zero row is a photo that was missing when the index was made: build it again
+            if str(z["key"]) == key and len(z["hashes"]) == len(df) and z["hashes"].any(axis=1).all():
                 hashes = z["hashes"]
         if hashes is None:
+            if not any((data_root / rel).exists() for rel in df["path"]):
+                raise FileNotFoundError(f"no dataset photo found in {data_root}")
             log(f"Indexing {len(df)} dataset photos for the duplicate check (once, ~1 min)...")
             hashes = np.zeros((len(df), 8), dtype=np.uint64)
             for i, rel in enumerate(df["path"]):
                 p = data_root / rel
                 if p.exists():   # a missing file keeps an all-zero hash, which never matches
                     hashes[i] = dihedral_hashes(open_small(p))
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            np.savez(cache, key=key, hashes=hashes)
+            if hashes.any(axis=1).all():
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                np.savez(cache, key=key, hashes=hashes)
         self.df, self.hashes = df.reset_index(drop=True), hashes
         self.valid = hashes.any(axis=1)
 

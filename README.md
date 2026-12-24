@@ -43,8 +43,8 @@ All 13 configurations: [`results/table_global.csv`](results/table_global.csv).
 ## Method
 
 - **Data:** 873 photographs in 6 classes (84 to 186 per class). A stratified test set of 125 photos
-  is held out; the other 748 form 5 folds. Near-duplicate photos, found with a perceptual hash over
-  flips and rotations, always stay in the same partition.
+  is held out; the other 748 form 5 folds. Near-duplicate photos, found with a perceptual hash,
+  always stay in the same partition; a second check over flips and rotations finds the same groups.
 - **Class balance:** after the split, class-aware augmented copies bring every class to 500 training
   images per fold (3,002 copies in total). Validation and test sets contain only real photographs.
 - **Training:** AdamW, learning rate 1e-3 (new head) and 1e-4 (pretrained layers), cosine schedule,
@@ -98,6 +98,12 @@ python scripts/analyze_target_sweep.py
 
 The runners skip the runs that already have results in `results/`: to retrain a run, delete its
 folder first. The trained weights are not in the repository (334 MB per ConvNeXt-Base model).
+
+## Demo app
+
+`app/app.py` predicts the class of an uploaded photo, shows its Grad-CAM map and tells whether the
+photo is already in the dataset (and was used for training). It needs the trained
+ConvNeXt-Base checkpoint, which `run_experiments.ps1` creates: see [`app/README.md`](app/README.md).
 
 ## Contributions
 

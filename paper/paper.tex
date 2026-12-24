@@ -254,11 +254,12 @@ imbalanced: Clean has 186 photographs and Physical-Damage only 84, a ratio of 2.
 We hold out a stratified test set of 125 photographs (about 14\,\%), used only for the final
 scores. The remaining 748 photographs are split into 5 stratified folds for cross-validation: in
 each run, one fold (about 150 photographs) is used for validation and the other four (about 598
-photographs) for training. Some photographs are near-duplicates of each other (the same panel
-photographed twice, or a mirrored or rotated copy). We detect them with a perceptual hash computed
-on the eight flips and 90$^\circ$ rotations of each image and group them, giving 787 groups of 1
-to 5 photographs. Every group is kept inside a single partition, so a near-copy of a test
-photograph never appears in training.
+photographs) for training. Some photographs are near-duplicates of each other (for
+example the same photograph saved twice). We detect them with a 64-bit perceptual hash (two images
+are grouped when their hashes differ by at most 4 bits), which gives 787 groups of 1 to 5
+photographs, and every group is kept inside a single partition. A second check, with the hashes of
+the eight flips and 90$^\circ$ rotations of each image, finds exactly the same groups: no mirrored
+or rotated near-copy of a test photograph was found in training either.
 
 \begin{table}[!htbp]
 \centering
