@@ -1,0 +1,25 @@
+﻿# convnext_base_full_f0.5_s2_k0  config=configs\efficiency\eff_convnext_base_full_f0.5_s2.yaml  started 12/20/2026 19:53:17
+[convnext_base_full_f0.5_s2_k0] device=cuda sizes={'train': 1493, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 87,572,614 total, 87,572,614 trainable
+epoch 01/50  train_loss=0.5549 train_acc=0.7991  val_loss=0.3535 val_acc=0.8667
+epoch 02/50  train_loss=0.0706 train_acc=0.9786  val_loss=0.3941 val_acc=0.8467
+epoch 03/50  train_loss=0.0293 train_acc=0.9926  val_loss=0.3338 val_acc=0.8867
+epoch 04/50  train_loss=0.0331 train_acc=0.9900  val_loss=0.6417 val_acc=0.8067
+epoch 05/50  train_loss=0.0176 train_acc=0.9940  val_loss=0.4457 val_acc=0.9000
+epoch 06/50  train_loss=0.0061 train_acc=0.9980  val_loss=0.3568 val_acc=0.9200
+epoch 07/50  train_loss=0.0016 train_acc=1.0000  val_loss=0.2806 val_acc=0.9133
+epoch 08/50  train_loss=0.0158 train_acc=0.9933  val_loss=0.2367 val_acc=0.9200
+epoch 09/50  train_loss=0.0269 train_acc=0.9920  val_loss=0.4931 val_acc=0.8733
+epoch 10/50  train_loss=0.0148 train_acc=0.9967  val_loss=0.3936 val_acc=0.9000
+epoch 11/50  train_loss=0.0282 train_acc=0.9933  val_loss=0.2922 val_acc=0.9067
+epoch 12/50  train_loss=0.0179 train_acc=0.9953  val_loss=0.4557 val_acc=0.8733
+epoch 13/50  train_loss=0.0129 train_acc=0.9960  val_loss=0.3446 val_acc=0.9067
+epoch 14/50  train_loss=0.0008 train_acc=1.0000  val_loss=0.3505 val_acc=0.9000
+epoch 15/50  train_loss=0.0004 train_acc=1.0000  val_loss=0.3246 val_acc=0.9133
+epoch 16/50  train_loss=0.0002 train_acc=1.0000  val_loss=0.3079 val_acc=0.9133
+epoch 17/50  train_loss=0.0002 train_acc=1.0000  val_loss=0.3141 val_acc=0.9067
+epoch 18/50  train_loss=0.0004 train_acc=1.0000  val_loss=0.3594 val_acc=0.9000
+early stopping at epoch 18
+TEST acc=0.9200 f1=0.9149 auc=0.99569932826785
+saved results\runs\convnext_base_full_f0.5_s2_k0\metrics.json

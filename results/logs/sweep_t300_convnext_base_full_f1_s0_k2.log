@@ -1,0 +1,26 @@
+﻿# target 300 / convnext_base_full_f1_s0_k2  config=configs\sweep\t300_convnext_base_full_k2.yaml  started 12/20/2026 13:21:55
+[convnext_base_full_f1_s0_k2] device=cuda sizes={'train': 1800, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 87,572,614 total, 87,572,614 trainable
+epoch 01/50  train_loss=0.5866 train_acc=0.7861  val_loss=0.3957 val_acc=0.8800
+epoch 02/50  train_loss=0.0996 train_acc=0.9694  val_loss=0.3959 val_acc=0.8667
+epoch 03/50  train_loss=0.0867 train_acc=0.9717  val_loss=0.4167 val_acc=0.8600
+epoch 04/50  train_loss=0.0546 train_acc=0.9833  val_loss=0.4035 val_acc=0.8533
+epoch 05/50  train_loss=0.0305 train_acc=0.9883  val_loss=0.3672 val_acc=0.8733
+epoch 06/50  train_loss=0.0423 train_acc=0.9856  val_loss=0.4844 val_acc=0.8600
+epoch 07/50  train_loss=0.0215 train_acc=0.9928  val_loss=0.4304 val_acc=0.8733
+epoch 08/50  train_loss=0.0069 train_acc=0.9978  val_loss=0.4287 val_acc=0.8600
+epoch 09/50  train_loss=0.0041 train_acc=0.9983  val_loss=0.3591 val_acc=0.8800
+epoch 10/50  train_loss=0.0083 train_acc=0.9978  val_loss=0.4288 val_acc=0.8800
+epoch 11/50  train_loss=0.0048 train_acc=0.9989  val_loss=0.3694 val_acc=0.9000
+epoch 12/50  train_loss=0.0013 train_acc=1.0000  val_loss=0.3694 val_acc=0.9067
+epoch 13/50  train_loss=0.0009 train_acc=1.0000  val_loss=0.3654 val_acc=0.8933
+epoch 14/50  train_loss=0.0006 train_acc=1.0000  val_loss=0.4232 val_acc=0.8800
+epoch 15/50  train_loss=0.0003 train_acc=1.0000  val_loss=0.3974 val_acc=0.9000
+epoch 16/50  train_loss=0.0014 train_acc=0.9994  val_loss=0.4012 val_acc=0.9000
+epoch 17/50  train_loss=0.0072 train_acc=0.9983  val_loss=0.3714 val_acc=0.9067
+epoch 18/50  train_loss=0.0015 train_acc=0.9994  val_loss=0.3997 val_acc=0.8933
+epoch 19/50  train_loss=0.0043 train_acc=0.9989  val_loss=0.3737 val_acc=0.8867
+early stopping at epoch 19
+TEST acc=0.9360 f1=0.9339 auc=0.9943680926326967
+saved results\sweep\t300\convnext_base_full_f1_s0_k2\metrics.json

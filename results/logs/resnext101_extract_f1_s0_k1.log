@@ -1,0 +1,27 @@
+﻿# resnext101_extract_f1_s0_k1  config=configs\main\resnext101_extract_k1.yaml  started 12/19/2026 21:16:00
+[resnext101_extract_f1_s0_k1] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 86,754,630 total, 12,294 trainable
+epoch 01/50  train_loss=1.0651 train_acc=0.6153  val_loss=0.8390 val_acc=0.7267
+epoch 02/50  train_loss=0.6840 train_acc=0.7737  val_loss=0.7424 val_acc=0.7400
+epoch 03/50  train_loss=0.5557 train_acc=0.8150  val_loss=0.7580 val_acc=0.6933
+epoch 04/50  train_loss=0.4955 train_acc=0.8333  val_loss=0.6677 val_acc=0.7867
+epoch 05/50  train_loss=0.4540 train_acc=0.8527  val_loss=0.6938 val_acc=0.7267
+epoch 06/50  train_loss=0.4318 train_acc=0.8537  val_loss=0.5816 val_acc=0.8200
+epoch 07/50  train_loss=0.3995 train_acc=0.8660  val_loss=0.6004 val_acc=0.7867
+epoch 08/50  train_loss=0.3735 train_acc=0.8760  val_loss=0.5807 val_acc=0.8000
+epoch 09/50  train_loss=0.3533 train_acc=0.8883  val_loss=0.6098 val_acc=0.8000
+epoch 10/50  train_loss=0.3659 train_acc=0.8773  val_loss=0.5646 val_acc=0.8133
+epoch 11/50  train_loss=0.3454 train_acc=0.8830  val_loss=0.6022 val_acc=0.7933
+epoch 12/50  train_loss=0.3420 train_acc=0.8840  val_loss=0.5670 val_acc=0.7933
+epoch 13/50  train_loss=0.3285 train_acc=0.8877  val_loss=0.5700 val_acc=0.7933
+epoch 14/50  train_loss=0.3108 train_acc=0.8970  val_loss=0.5881 val_acc=0.8067
+epoch 15/50  train_loss=0.2920 train_acc=0.9037  val_loss=0.6341 val_acc=0.7733
+epoch 16/50  train_loss=0.2849 train_acc=0.9027  val_loss=0.5767 val_acc=0.7733
+epoch 17/50  train_loss=0.2914 train_acc=0.9023  val_loss=0.5818 val_acc=0.7867
+epoch 18/50  train_loss=0.2890 train_acc=0.9033  val_loss=0.6295 val_acc=0.7733
+epoch 19/50  train_loss=0.2673 train_acc=0.9100  val_loss=0.6831 val_acc=0.7467
+epoch 20/50  train_loss=0.2709 train_acc=0.9093  val_loss=0.5796 val_acc=0.7933
+early stopping at epoch 20
+TEST acc=0.8000 f1=0.7784 auc=0.9559947001467927
+saved results\runs\resnext101_extract_f1_s0_k1\metrics.json

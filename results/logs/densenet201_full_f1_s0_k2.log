@@ -1,0 +1,18 @@
+﻿# densenet201_full_f1_s0_k2  config=configs\main\densenet201_full_k2.yaml  started 12/19/2026 23:29:51
+[densenet201_full_f1_s0_k2] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+params: 18,104,454 total, 18,104,454 trainable
+epoch 01/50  train_loss=0.5721 train_acc=0.8073  val_loss=0.7055 val_acc=0.7933
+epoch 02/50  train_loss=0.1485 train_acc=0.9530  val_loss=0.4400 val_acc=0.8733
+epoch 03/50  train_loss=0.0918 train_acc=0.9687  val_loss=0.5458 val_acc=0.8600
+epoch 04/50  train_loss=0.0814 train_acc=0.9760  val_loss=0.5121 val_acc=0.8667
+epoch 05/50  train_loss=0.0569 train_acc=0.9803  val_loss=0.6003 val_acc=0.8733
+epoch 06/50  train_loss=0.0457 train_acc=0.9833  val_loss=0.5923 val_acc=0.8333
+epoch 07/50  train_loss=0.0536 train_acc=0.9853  val_loss=0.6282 val_acc=0.8533
+epoch 08/50  train_loss=0.0342 train_acc=0.9893  val_loss=0.6717 val_acc=0.8600
+epoch 09/50  train_loss=0.0258 train_acc=0.9903  val_loss=0.9462 val_acc=0.8267
+epoch 10/50  train_loss=0.0213 train_acc=0.9937  val_loss=0.6781 val_acc=0.8400
+epoch 11/50  train_loss=0.0128 train_acc=0.9963  val_loss=0.7116 val_acc=0.8600
+epoch 12/50  train_loss=0.0128 train_acc=0.9963  val_loss=0.6481 val_acc=0.8600
+early stopping at epoch 12
+TEST acc=0.8800 f1=0.8772 auc=0.98922840545747
+saved results\runs\densenet201_full_f1_s0_k2\metrics.json

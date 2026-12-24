@@ -1,0 +1,7 @@
+class_name,fold0,fold1,fold2,fold3,fold4,test,total
+Bird-drop,27,27,28,27,27,23,159
+Clean,32,32,32,32,32,26,186
+Dusty,31,31,32,31,31,26,182
+Electrical-damage,17,16,16,17,17,14,97
+Physical-Damage,15,15,14,14,14,12,84
+Snow-Covered,28,29,28,28,28,24,165

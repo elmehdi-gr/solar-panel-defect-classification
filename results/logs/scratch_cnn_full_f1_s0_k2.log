@@ -1,0 +1,65 @@
+﻿# scratch_cnn_full_f1_s0_k2  config=configs\main\scratch_cnn_full_k2.yaml  started 12/19/2026 23:42:19
+[scratch_cnn_full_f1_s0_k2] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+params: 1,174,758 total, 1,174,758 trainable
+epoch 01/100  train_loss=1.4235 train_acc=0.4513  val_loss=1.2915 val_acc=0.4600
+epoch 02/100  train_loss=1.2059 train_acc=0.5400  val_loss=1.6737 val_acc=0.4067
+epoch 03/100  train_loss=1.1137 train_acc=0.5753  val_loss=1.7375 val_acc=0.4200
+epoch 04/100  train_loss=1.0404 train_acc=0.6177  val_loss=1.3485 val_acc=0.5200
+epoch 05/100  train_loss=0.9598 train_acc=0.6467  val_loss=0.9983 val_acc=0.6600
+epoch 06/100  train_loss=0.9492 train_acc=0.6550  val_loss=1.0910 val_acc=0.5867
+epoch 07/100  train_loss=0.8973 train_acc=0.6740  val_loss=1.2327 val_acc=0.5600
+epoch 08/100  train_loss=0.8601 train_acc=0.6890  val_loss=0.9789 val_acc=0.6067
+epoch 09/100  train_loss=0.8413 train_acc=0.7083  val_loss=1.1390 val_acc=0.5733
+epoch 10/100  train_loss=0.8019 train_acc=0.7090  val_loss=1.0878 val_acc=0.5867
+epoch 11/100  train_loss=0.7947 train_acc=0.7080  val_loss=1.1790 val_acc=0.5200
+epoch 12/100  train_loss=0.7486 train_acc=0.7300  val_loss=1.1927 val_acc=0.5667
+epoch 13/100  train_loss=0.7292 train_acc=0.7337  val_loss=1.8233 val_acc=0.4000
+epoch 14/100  train_loss=0.7354 train_acc=0.7297  val_loss=1.0742 val_acc=0.6200
+epoch 15/100  train_loss=0.7232 train_acc=0.7440  val_loss=0.9656 val_acc=0.6267
+epoch 16/100  train_loss=0.6564 train_acc=0.7733  val_loss=1.0120 val_acc=0.6533
+epoch 17/100  train_loss=0.6779 train_acc=0.7583  val_loss=1.0324 val_acc=0.5867
+epoch 18/100  train_loss=0.6602 train_acc=0.7627  val_loss=0.8855 val_acc=0.6733
+epoch 19/100  train_loss=0.6653 train_acc=0.7640  val_loss=1.0823 val_acc=0.6133
+epoch 20/100  train_loss=0.6060 train_acc=0.7927  val_loss=1.0573 val_acc=0.6067
+epoch 21/100  train_loss=0.5812 train_acc=0.7957  val_loss=0.9755 val_acc=0.6667
+epoch 22/100  train_loss=0.5621 train_acc=0.7913  val_loss=1.1013 val_acc=0.6467
+epoch 23/100  train_loss=0.5750 train_acc=0.7923  val_loss=0.8246 val_acc=0.6933
+epoch 24/100  train_loss=0.5411 train_acc=0.7987  val_loss=0.9727 val_acc=0.6333
+epoch 25/100  train_loss=0.5191 train_acc=0.8173  val_loss=1.0096 val_acc=0.6600
+epoch 26/100  train_loss=0.5012 train_acc=0.8200  val_loss=1.0042 val_acc=0.6733
+epoch 27/100  train_loss=0.4921 train_acc=0.8307  val_loss=1.0081 val_acc=0.6333
+epoch 28/100  train_loss=0.4805 train_acc=0.8307  val_loss=1.1121 val_acc=0.6533
+epoch 29/100  train_loss=0.4680 train_acc=0.8327  val_loss=1.1045 val_acc=0.6400
+epoch 30/100  train_loss=0.4273 train_acc=0.8457  val_loss=1.1640 val_acc=0.6533
+epoch 31/100  train_loss=0.4400 train_acc=0.8427  val_loss=0.8519 val_acc=0.7133
+epoch 32/100  train_loss=0.4070 train_acc=0.8540  val_loss=0.9416 val_acc=0.6800
+epoch 33/100  train_loss=0.3949 train_acc=0.8630  val_loss=1.0641 val_acc=0.6267
+epoch 34/100  train_loss=0.4029 train_acc=0.8603  val_loss=1.0045 val_acc=0.7067
+epoch 35/100  train_loss=0.3507 train_acc=0.8750  val_loss=0.9674 val_acc=0.7000
+epoch 36/100  train_loss=0.3647 train_acc=0.8767  val_loss=1.0051 val_acc=0.6867
+epoch 37/100  train_loss=0.3448 train_acc=0.8767  val_loss=0.7517 val_acc=0.7600
+epoch 38/100  train_loss=0.3257 train_acc=0.8880  val_loss=0.9351 val_acc=0.7400
+epoch 39/100  train_loss=0.3375 train_acc=0.8820  val_loss=0.7482 val_acc=0.7667
+epoch 40/100  train_loss=0.3211 train_acc=0.8853  val_loss=1.0695 val_acc=0.6467
+epoch 41/100  train_loss=0.2988 train_acc=0.9027  val_loss=1.0406 val_acc=0.6600
+epoch 42/100  train_loss=0.2684 train_acc=0.9017  val_loss=0.8333 val_acc=0.7067
+epoch 43/100  train_loss=0.2708 train_acc=0.9087  val_loss=1.1376 val_acc=0.6733
+epoch 44/100  train_loss=0.2675 train_acc=0.9077  val_loss=0.9153 val_acc=0.6933
+epoch 45/100  train_loss=0.2554 train_acc=0.9163  val_loss=0.8451 val_acc=0.7200
+epoch 46/100  train_loss=0.2545 train_acc=0.9160  val_loss=0.8532 val_acc=0.7467
+epoch 47/100  train_loss=0.2257 train_acc=0.9220  val_loss=0.9498 val_acc=0.7000
+epoch 48/100  train_loss=0.2254 train_acc=0.9217  val_loss=0.8430 val_acc=0.7400
+epoch 49/100  train_loss=0.2312 train_acc=0.9177  val_loss=0.8847 val_acc=0.7400
+epoch 50/100  train_loss=0.2252 train_acc=0.9203  val_loss=0.8713 val_acc=0.7467
+epoch 51/100  train_loss=0.1995 train_acc=0.9290  val_loss=0.8612 val_acc=0.7467
+epoch 52/100  train_loss=0.1817 train_acc=0.9367  val_loss=0.9847 val_acc=0.7200
+epoch 53/100  train_loss=0.1711 train_acc=0.9443  val_loss=0.7681 val_acc=0.7933
+epoch 54/100  train_loss=0.1677 train_acc=0.9457  val_loss=1.0268 val_acc=0.7333
+epoch 55/100  train_loss=0.1699 train_acc=0.9413  val_loss=0.8077 val_acc=0.7867
+epoch 56/100  train_loss=0.1499 train_acc=0.9537  val_loss=0.8808 val_acc=0.7600
+epoch 57/100  train_loss=0.1494 train_acc=0.9437  val_loss=0.8132 val_acc=0.7733
+epoch 58/100  train_loss=0.1580 train_acc=0.9450  val_loss=0.8949 val_acc=0.7400
+epoch 59/100  train_loss=0.1407 train_acc=0.9517  val_loss=0.8054 val_acc=0.7933
+early stopping at epoch 59
+TEST acc=0.7840 f1=0.7574 auc=0.9452690177423752
+saved results\runs\scratch_cnn_full_f1_s0_k2\metrics.json

@@ -1,0 +1,19 @@
+﻿# densenet201_partial_f1_s0_k1  config=configs\main\densenet201_partial_k1.yaml  started 12/19/2026 21:23:21
+[densenet201_partial_f1_s0_k1] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 18,104,454 total, 6,557,766 trainable
+epoch 01/50  train_loss=0.7017 train_acc=0.7620  val_loss=0.5902 val_acc=0.7733
+epoch 02/50  train_loss=0.2268 train_acc=0.9380  val_loss=0.5115 val_acc=0.8133
+epoch 03/50  train_loss=0.1251 train_acc=0.9610  val_loss=0.5223 val_acc=0.8133
+epoch 04/50  train_loss=0.0884 train_acc=0.9763  val_loss=0.6900 val_acc=0.8000
+epoch 05/50  train_loss=0.0617 train_acc=0.9800  val_loss=0.5421 val_acc=0.8400
+epoch 06/50  train_loss=0.0362 train_acc=0.9900  val_loss=0.6004 val_acc=0.8467
+epoch 07/50  train_loss=0.0451 train_acc=0.9857  val_loss=0.5712 val_acc=0.8533
+epoch 08/50  train_loss=0.0311 train_acc=0.9900  val_loss=0.5893 val_acc=0.8400
+epoch 09/50  train_loss=0.0315 train_acc=0.9890  val_loss=0.6692 val_acc=0.8467
+epoch 10/50  train_loss=0.0281 train_acc=0.9903  val_loss=0.7845 val_acc=0.8067
+epoch 11/50  train_loss=0.0283 train_acc=0.9903  val_loss=0.7611 val_acc=0.8333
+epoch 12/50  train_loss=0.0163 train_acc=0.9967  val_loss=0.8402 val_acc=0.8400
+early stopping at epoch 12
+TEST acc=0.8320 f1=0.8250 auc=0.972364896379733
+saved results\runs\densenet201_partial_f1_s0_k1\metrics.json

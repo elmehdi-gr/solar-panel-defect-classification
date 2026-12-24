@@ -1,0 +1,18 @@
+﻿# resnext101_partial_f1_s0_k0  config=configs\main\resnext101_partial_k0.yaml  started 12/19/2026 16:03:00
+[resnext101_partial_f1_s0_k0] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 86,754,630 total, 44,496,902 trainable
+epoch 01/50  train_loss=0.5020 train_acc=0.8263  val_loss=0.3638 val_acc=0.8867
+epoch 02/50  train_loss=0.2006 train_acc=0.9343  val_loss=0.6344 val_acc=0.8333
+epoch 03/50  train_loss=0.1116 train_acc=0.9637  val_loss=0.4717 val_acc=0.8733
+epoch 04/50  train_loss=0.1001 train_acc=0.9690  val_loss=0.3911 val_acc=0.8933
+epoch 05/50  train_loss=0.0679 train_acc=0.9780  val_loss=0.3935 val_acc=0.8800
+epoch 06/50  train_loss=0.0622 train_acc=0.9803  val_loss=0.4609 val_acc=0.8667
+epoch 07/50  train_loss=0.0561 train_acc=0.9827  val_loss=0.4371 val_acc=0.8933
+epoch 08/50  train_loss=0.0459 train_acc=0.9867  val_loss=0.5546 val_acc=0.8333
+epoch 09/50  train_loss=0.0562 train_acc=0.9847  val_loss=0.8684 val_acc=0.8467
+epoch 10/50  train_loss=0.0452 train_acc=0.9863  val_loss=0.5474 val_acc=0.8467
+epoch 11/50  train_loss=0.0325 train_acc=0.9897  val_loss=0.6535 val_acc=0.8600
+early stopping at epoch 11
+TEST acc=0.8400 f1=0.8307 auc=0.9776134287483266
+saved results\runs\resnext101_partial_f1_s0_k0\metrics.json

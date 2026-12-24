@@ -1,0 +1,51 @@
+﻿# swin_base_extract_f1_s0_k4  config=configs\main\swin_base_extract_k4.yaml  started 12/20/2026 02:42:17
+[swin_base_extract_f1_s0_k4] device=cuda sizes={'train': 3000, 'val': 149, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+params: 86,749,374 total, 6,150 trainable
+epoch 01/50  train_loss=1.2322 train_acc=0.6110  val_loss=1.1655 val_acc=0.6376
+epoch 02/50  train_loss=0.7810 train_acc=0.7867  val_loss=1.0235 val_acc=0.7047
+epoch 03/50  train_loss=0.6322 train_acc=0.8277  val_loss=0.9294 val_acc=0.7181
+epoch 04/50  train_loss=0.5484 train_acc=0.8537  val_loss=0.8326 val_acc=0.7584
+epoch 05/50  train_loss=0.4835 train_acc=0.8730  val_loss=0.8277 val_acc=0.7047
+epoch 06/50  train_loss=0.4496 train_acc=0.8723  val_loss=0.8214 val_acc=0.7248
+epoch 07/50  train_loss=0.4211 train_acc=0.8800  val_loss=0.7233 val_acc=0.7450
+epoch 08/50  train_loss=0.4019 train_acc=0.8817  val_loss=0.7040 val_acc=0.7450
+epoch 09/50  train_loss=0.3553 train_acc=0.9050  val_loss=0.7134 val_acc=0.7517
+epoch 10/50  train_loss=0.3475 train_acc=0.9050  val_loss=0.7056 val_acc=0.7584
+epoch 11/50  train_loss=0.3329 train_acc=0.9057  val_loss=0.6656 val_acc=0.7450
+epoch 12/50  train_loss=0.3076 train_acc=0.9200  val_loss=0.6681 val_acc=0.7852
+epoch 13/50  train_loss=0.3011 train_acc=0.9173  val_loss=0.7289 val_acc=0.7651
+epoch 14/50  train_loss=0.2940 train_acc=0.9203  val_loss=0.6527 val_acc=0.7718
+epoch 15/50  train_loss=0.2748 train_acc=0.9270  val_loss=0.6968 val_acc=0.7517
+epoch 16/50  train_loss=0.2786 train_acc=0.9230  val_loss=0.6367 val_acc=0.7517
+epoch 17/50  train_loss=0.2644 train_acc=0.9273  val_loss=0.6742 val_acc=0.7718
+epoch 18/50  train_loss=0.2652 train_acc=0.9247  val_loss=0.6466 val_acc=0.7718
+epoch 19/50  train_loss=0.2507 train_acc=0.9303  val_loss=0.6302 val_acc=0.7852
+epoch 20/50  train_loss=0.2452 train_acc=0.9343  val_loss=0.6315 val_acc=0.7987
+epoch 21/50  train_loss=0.2357 train_acc=0.9387  val_loss=0.6267 val_acc=0.7651
+epoch 22/50  train_loss=0.2231 train_acc=0.9403  val_loss=0.6253 val_acc=0.7852
+epoch 23/50  train_loss=0.2297 train_acc=0.9397  val_loss=0.6448 val_acc=0.7919
+epoch 24/50  train_loss=0.2260 train_acc=0.9397  val_loss=0.6029 val_acc=0.8054
+epoch 25/50  train_loss=0.2268 train_acc=0.9403  val_loss=0.5907 val_acc=0.8054
+epoch 26/50  train_loss=0.2218 train_acc=0.9373  val_loss=0.6060 val_acc=0.7852
+epoch 27/50  train_loss=0.2130 train_acc=0.9427  val_loss=0.6062 val_acc=0.7919
+epoch 28/50  train_loss=0.2127 train_acc=0.9460  val_loss=0.6095 val_acc=0.7852
+epoch 29/50  train_loss=0.2099 train_acc=0.9453  val_loss=0.6100 val_acc=0.7852
+epoch 30/50  train_loss=0.2087 train_acc=0.9447  val_loss=0.6245 val_acc=0.8054
+epoch 31/50  train_loss=0.2053 train_acc=0.9463  val_loss=0.6005 val_acc=0.8188
+epoch 32/50  train_loss=0.2012 train_acc=0.9477  val_loss=0.5982 val_acc=0.8054
+epoch 33/50  train_loss=0.2020 train_acc=0.9497  val_loss=0.5966 val_acc=0.8121
+epoch 34/50  train_loss=0.1953 train_acc=0.9497  val_loss=0.5895 val_acc=0.8255
+epoch 35/50  train_loss=0.1951 train_acc=0.9513  val_loss=0.5893 val_acc=0.8188
+epoch 36/50  train_loss=0.1917 train_acc=0.9490  val_loss=0.5933 val_acc=0.7987
+epoch 37/50  train_loss=0.1938 train_acc=0.9513  val_loss=0.5978 val_acc=0.8121
+epoch 38/50  train_loss=0.1900 train_acc=0.9473  val_loss=0.5923 val_acc=0.8188
+epoch 39/50  train_loss=0.1915 train_acc=0.9510  val_loss=0.5941 val_acc=0.8188
+epoch 40/50  train_loss=0.1961 train_acc=0.9473  val_loss=0.6016 val_acc=0.8121
+epoch 41/50  train_loss=0.1930 train_acc=0.9450  val_loss=0.5991 val_acc=0.8121
+epoch 42/50  train_loss=0.1877 train_acc=0.9540  val_loss=0.5961 val_acc=0.8188
+epoch 43/50  train_loss=0.1883 train_acc=0.9530  val_loss=0.5906 val_acc=0.8255
+epoch 44/50  train_loss=0.1935 train_acc=0.9487  val_loss=0.5914 val_acc=0.8188
+epoch 45/50  train_loss=0.1881 train_acc=0.9530  val_loss=0.5918 val_acc=0.8255
+early stopping at epoch 45
+TEST acc=0.8560 f1=0.8404 auc=0.9707901130805291
+saved results\runs\swin_base_extract_f1_s0_k4\metrics.json

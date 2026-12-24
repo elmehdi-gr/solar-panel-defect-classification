@@ -1,0 +1,23 @@
+﻿# convnext_base_full_f0.5_s0_k0  config=configs\efficiency\eff_convnext_base_full_f0.5_s0.yaml  started 12/20/2026 19:38:27
+[convnext_base_full_f0.5_s0_k0] device=cuda sizes={'train': 1491, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 87,572,614 total, 87,572,614 trainable
+epoch 01/50  train_loss=0.6931 train_acc=0.7418  val_loss=0.3894 val_acc=0.8400
+epoch 02/50  train_loss=0.0699 train_acc=0.9759  val_loss=0.4888 val_acc=0.8333
+epoch 03/50  train_loss=0.0586 train_acc=0.9846  val_loss=0.2983 val_acc=0.8667
+epoch 04/50  train_loss=0.0116 train_acc=0.9973  val_loss=0.3135 val_acc=0.9000
+epoch 05/50  train_loss=0.0029 train_acc=0.9993  val_loss=0.3146 val_acc=0.8867
+epoch 06/50  train_loss=0.0010 train_acc=1.0000  val_loss=0.2972 val_acc=0.9000
+epoch 07/50  train_loss=0.0012 train_acc=1.0000  val_loss=0.3105 val_acc=0.8867
+epoch 08/50  train_loss=0.0118 train_acc=0.9966  val_loss=0.3154 val_acc=0.8733
+epoch 09/50  train_loss=0.0102 train_acc=0.9966  val_loss=0.3304 val_acc=0.8600
+epoch 10/50  train_loss=0.0025 train_acc=0.9993  val_loss=0.3875 val_acc=0.8467
+epoch 11/50  train_loss=0.0158 train_acc=0.9953  val_loss=0.4449 val_acc=0.8667
+epoch 12/50  train_loss=0.0105 train_acc=0.9966  val_loss=0.4113 val_acc=0.8600
+epoch 13/50  train_loss=0.0174 train_acc=0.9940  val_loss=0.4223 val_acc=0.8667
+epoch 14/50  train_loss=0.0238 train_acc=0.9933  val_loss=0.6952 val_acc=0.8533
+epoch 15/50  train_loss=0.0265 train_acc=0.9893  val_loss=0.5207 val_acc=0.8733
+epoch 16/50  train_loss=0.0112 train_acc=0.9960  val_loss=0.5103 val_acc=0.8800
+early stopping at epoch 16
+TEST acc=0.8960 f1=0.8977 auc=0.9909848036355465
+saved results\runs\convnext_base_full_f0.5_s0_k0\metrics.json

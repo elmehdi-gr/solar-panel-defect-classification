@@ -1,0 +1,19 @@
+﻿# swin_base_partial_f1_s0_k3  config=configs\main\swin_base_partial_k3.yaml  started 12/20/2026 00:26:45
+[swin_base_partial_f1_s0_k3] device=cuda sizes={'train': 3000, 'val': 149, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 86,749,374 total, 43,088,150 trainable
+epoch 01/50  train_loss=0.4930 train_acc=0.8227  val_loss=0.5242 val_acc=0.8322
+epoch 02/50  train_loss=0.1213 train_acc=0.9567  val_loss=0.4293 val_acc=0.8725
+epoch 03/50  train_loss=0.0670 train_acc=0.9770  val_loss=0.4819 val_acc=0.8523
+epoch 04/50  train_loss=0.0521 train_acc=0.9823  val_loss=0.4966 val_acc=0.8926
+epoch 05/50  train_loss=0.0361 train_acc=0.9887  val_loss=0.6049 val_acc=0.8926
+epoch 06/50  train_loss=0.0406 train_acc=0.9850  val_loss=0.4682 val_acc=0.8591
+epoch 07/50  train_loss=0.0231 train_acc=0.9923  val_loss=0.6419 val_acc=0.8792
+epoch 08/50  train_loss=0.0318 train_acc=0.9897  val_loss=0.4965 val_acc=0.8993
+epoch 09/50  train_loss=0.0127 train_acc=0.9960  val_loss=0.6648 val_acc=0.8725
+epoch 10/50  train_loss=0.0166 train_acc=0.9943  val_loss=0.7790 val_acc=0.8456
+epoch 11/50  train_loss=0.0183 train_acc=0.9947  val_loss=0.5217 val_acc=0.8993
+epoch 12/50  train_loss=0.0075 train_acc=0.9983  val_loss=0.4773 val_acc=0.9060
+early stopping at epoch 12
+TEST acc=0.8960 f1=0.8955 auc=0.9935415388809833
+saved results\runs\swin_base_partial_f1_s0_k3\metrics.json

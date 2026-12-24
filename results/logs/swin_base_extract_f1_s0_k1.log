@@ -1,0 +1,56 @@
+﻿# swin_base_extract_f1_s0_k1  config=configs\main\swin_base_extract_k1.yaml  started 12/19/2026 20:34:53
+[swin_base_extract_f1_s0_k1] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 86,749,374 total, 6,150 trainable
+epoch 01/50  train_loss=1.2532 train_acc=0.5980  val_loss=1.0789 val_acc=0.7067
+epoch 02/50  train_loss=0.8081 train_acc=0.7817  val_loss=0.8561 val_acc=0.7600
+epoch 03/50  train_loss=0.6656 train_acc=0.8163  val_loss=0.7804 val_acc=0.7533
+epoch 04/50  train_loss=0.5700 train_acc=0.8463  val_loss=0.6552 val_acc=0.8133
+epoch 05/50  train_loss=0.5134 train_acc=0.8610  val_loss=0.6434 val_acc=0.7867
+epoch 06/50  train_loss=0.4704 train_acc=0.8667  val_loss=0.6230 val_acc=0.8000
+epoch 07/50  train_loss=0.4377 train_acc=0.8777  val_loss=0.5389 val_acc=0.8667
+epoch 08/50  train_loss=0.4137 train_acc=0.8840  val_loss=0.5134 val_acc=0.8400
+epoch 09/50  train_loss=0.3836 train_acc=0.8950  val_loss=0.4833 val_acc=0.8600
+epoch 10/50  train_loss=0.3733 train_acc=0.8913  val_loss=0.4987 val_acc=0.8333
+epoch 11/50  train_loss=0.3584 train_acc=0.8987  val_loss=0.4829 val_acc=0.8533
+epoch 12/50  train_loss=0.3373 train_acc=0.9053  val_loss=0.4591 val_acc=0.8667
+epoch 13/50  train_loss=0.3261 train_acc=0.9103  val_loss=0.4619 val_acc=0.8600
+epoch 14/50  train_loss=0.3099 train_acc=0.9170  val_loss=0.4382 val_acc=0.8467
+epoch 15/50  train_loss=0.3061 train_acc=0.9183  val_loss=0.4727 val_acc=0.8467
+epoch 16/50  train_loss=0.3008 train_acc=0.9107  val_loss=0.4279 val_acc=0.8667
+epoch 17/50  train_loss=0.2870 train_acc=0.9243  val_loss=0.4212 val_acc=0.8533
+epoch 18/50  train_loss=0.2717 train_acc=0.9267  val_loss=0.4157 val_acc=0.8533
+epoch 19/50  train_loss=0.2732 train_acc=0.9207  val_loss=0.4364 val_acc=0.8467
+epoch 20/50  train_loss=0.2701 train_acc=0.9270  val_loss=0.4300 val_acc=0.8467
+epoch 21/50  train_loss=0.2596 train_acc=0.9290  val_loss=0.3984 val_acc=0.8600
+epoch 22/50  train_loss=0.2646 train_acc=0.9227  val_loss=0.3862 val_acc=0.8533
+epoch 23/50  train_loss=0.2542 train_acc=0.9273  val_loss=0.4043 val_acc=0.8533
+epoch 24/50  train_loss=0.2498 train_acc=0.9310  val_loss=0.3848 val_acc=0.8533
+epoch 25/50  train_loss=0.2477 train_acc=0.9340  val_loss=0.3933 val_acc=0.8600
+epoch 26/50  train_loss=0.2429 train_acc=0.9317  val_loss=0.3919 val_acc=0.8733
+epoch 27/50  train_loss=0.2340 train_acc=0.9370  val_loss=0.3928 val_acc=0.8667
+epoch 28/50  train_loss=0.2355 train_acc=0.9387  val_loss=0.3975 val_acc=0.8467
+epoch 29/50  train_loss=0.2392 train_acc=0.9337  val_loss=0.3868 val_acc=0.8600
+epoch 30/50  train_loss=0.2324 train_acc=0.9367  val_loss=0.3933 val_acc=0.8667
+epoch 31/50  train_loss=0.2306 train_acc=0.9373  val_loss=0.3828 val_acc=0.8600
+epoch 32/50  train_loss=0.2278 train_acc=0.9400  val_loss=0.3740 val_acc=0.8600
+epoch 33/50  train_loss=0.2275 train_acc=0.9360  val_loss=0.3765 val_acc=0.8667
+epoch 34/50  train_loss=0.2132 train_acc=0.9473  val_loss=0.3763 val_acc=0.8467
+epoch 35/50  train_loss=0.2140 train_acc=0.9423  val_loss=0.3734 val_acc=0.8600
+epoch 36/50  train_loss=0.2196 train_acc=0.9467  val_loss=0.3770 val_acc=0.8467
+epoch 37/50  train_loss=0.2171 train_acc=0.9417  val_loss=0.3849 val_acc=0.8533
+epoch 38/50  train_loss=0.2144 train_acc=0.9403  val_loss=0.3760 val_acc=0.8600
+epoch 39/50  train_loss=0.2159 train_acc=0.9417  val_loss=0.3674 val_acc=0.8533
+epoch 40/50  train_loss=0.2104 train_acc=0.9477  val_loss=0.3800 val_acc=0.8600
+epoch 41/50  train_loss=0.2099 train_acc=0.9437  val_loss=0.3723 val_acc=0.8600
+epoch 42/50  train_loss=0.2135 train_acc=0.9427  val_loss=0.3756 val_acc=0.8600
+epoch 43/50  train_loss=0.2122 train_acc=0.9407  val_loss=0.3719 val_acc=0.8533
+epoch 44/50  train_loss=0.2161 train_acc=0.9437  val_loss=0.3717 val_acc=0.8667
+epoch 45/50  train_loss=0.2104 train_acc=0.9437  val_loss=0.3716 val_acc=0.8600
+epoch 46/50  train_loss=0.2082 train_acc=0.9457  val_loss=0.3727 val_acc=0.8600
+epoch 47/50  train_loss=0.2134 train_acc=0.9403  val_loss=0.3724 val_acc=0.8600
+epoch 48/50  train_loss=0.2061 train_acc=0.9447  val_loss=0.3721 val_acc=0.8600
+epoch 49/50  train_loss=0.2027 train_acc=0.9470  val_loss=0.3720 val_acc=0.8600
+early stopping at epoch 49
+TEST acc=0.8240 f1=0.8159 auc=0.9712533535117145
+saved results\runs\swin_base_extract_f1_s0_k1\metrics.json

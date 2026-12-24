@@ -1,0 +1,13 @@
+﻿started,finished,minutes,target,run_id,status,exit_code,config
+2026-12-20T13:00:34,2026-12-20T13:10:08,9.6,300,convnext_base_full_f1_s0_k0,done,0,configs\sweep\t300_convnext_base_full_k0.yaml
+2026-12-20T13:10:08,2026-12-20T13:21:55,11.8,300,convnext_base_full_f1_s0_k1,done,0,configs\sweep\t300_convnext_base_full_k1.yaml
+2026-12-20T13:21:55,2026-12-20T13:32:20,10.4,300,convnext_base_full_f1_s0_k2,done,0,configs\sweep\t300_convnext_base_full_k2.yaml
+2026-12-20T13:32:20,2026-12-20T13:39:13,6.9,300,scratch_cnn_full_f1_s0_k0,done,0,configs\sweep\t300_scratch_cnn_full_k0.yaml
+2026-12-20T13:39:13,2026-12-20T13:46:00,6.8,300,scratch_cnn_full_f1_s0_k1,done,0,configs\sweep\t300_scratch_cnn_full_k1.yaml
+2026-12-20T13:46:00,2026-12-20T13:57:44,11.7,300,scratch_cnn_full_f1_s0_k2,done,0,configs\sweep\t300_scratch_cnn_full_k2.yaml
+2026-12-20T13:57:44,2026-12-20T14:14:02,16.3,800,convnext_base_full_f1_s0_k0,done,0,configs\sweep\t800_convnext_base_full_k0.yaml
+2026-12-20T14:14:02,2026-12-20T14:28:10,14.1,800,convnext_base_full_f1_s0_k1,done,0,configs\sweep\t800_convnext_base_full_k1.yaml
+2026-12-20T14:28:10,2026-12-20T14:44:27,16.3,800,convnext_base_full_f1_s0_k2,done,0,configs\sweep\t800_convnext_base_full_k2.yaml
+2026-12-20T14:44:27,2026-12-20T14:58:35,14.1,800,scratch_cnn_full_f1_s0_k0,done,0,configs\sweep\t800_scratch_cnn_full_k0.yaml
+2026-12-20T14:58:35,2026-12-20T15:11:16,12.7,800,scratch_cnn_full_f1_s0_k1,done,0,configs\sweep\t800_scratch_cnn_full_k1.yaml
+2026-12-20T15:11:16,2026-12-20T15:28:27,17.2,800,scratch_cnn_full_f1_s0_k2,done,0,configs\sweep\t800_scratch_cnn_full_k2.yaml

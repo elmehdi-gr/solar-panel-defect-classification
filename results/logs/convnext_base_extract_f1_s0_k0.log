@@ -1,0 +1,41 @@
+﻿# convnext_base_extract_f1_s0_k0  config=configs\main\convnext_base_extract_k0.yaml  started 12/19/2026 15:18:08
+[convnext_base_extract_f1_s0_k0] device=cuda sizes={'train': 3000, 'val': 150, 'test': 125} classes=['Bird-drop', 'Clean', 'Dusty', 'Electrical-damage', 'Physical-Damage', 'Snow-Covered']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+params: 87,572,614 total, 6,150 trainable
+epoch 01/50  train_loss=1.0571 train_acc=0.6267  val_loss=0.9371 val_acc=0.7667
+epoch 02/50  train_loss=0.6189 train_acc=0.8150  val_loss=0.7956 val_acc=0.7600
+epoch 03/50  train_loss=0.4897 train_acc=0.8487  val_loss=0.6879 val_acc=0.8267
+epoch 04/50  train_loss=0.4207 train_acc=0.8717  val_loss=0.6193 val_acc=0.8267
+epoch 05/50  train_loss=0.3772 train_acc=0.8847  val_loss=0.6212 val_acc=0.7867
+epoch 06/50  train_loss=0.3456 train_acc=0.8947  val_loss=0.5393 val_acc=0.8333
+epoch 07/50  train_loss=0.3169 train_acc=0.9093  val_loss=0.6325 val_acc=0.7667
+epoch 08/50  train_loss=0.2927 train_acc=0.9187  val_loss=0.5470 val_acc=0.8267
+epoch 09/50  train_loss=0.2774 train_acc=0.9170  val_loss=0.5108 val_acc=0.8467
+epoch 10/50  train_loss=0.2690 train_acc=0.9220  val_loss=0.4893 val_acc=0.8733
+epoch 11/50  train_loss=0.2669 train_acc=0.9210  val_loss=0.4779 val_acc=0.8333
+epoch 12/50  train_loss=0.2518 train_acc=0.9263  val_loss=0.5208 val_acc=0.8200
+epoch 13/50  train_loss=0.2350 train_acc=0.9277  val_loss=0.4745 val_acc=0.8533
+epoch 14/50  train_loss=0.2284 train_acc=0.9337  val_loss=0.4630 val_acc=0.8600
+epoch 15/50  train_loss=0.2245 train_acc=0.9327  val_loss=0.4946 val_acc=0.8267
+epoch 16/50  train_loss=0.2106 train_acc=0.9410  val_loss=0.4969 val_acc=0.8533
+epoch 17/50  train_loss=0.2031 train_acc=0.9417  val_loss=0.4837 val_acc=0.8400
+epoch 18/50  train_loss=0.1994 train_acc=0.9443  val_loss=0.4571 val_acc=0.8600
+epoch 19/50  train_loss=0.1966 train_acc=0.9403  val_loss=0.4885 val_acc=0.8333
+epoch 20/50  train_loss=0.1979 train_acc=0.9403  val_loss=0.4822 val_acc=0.8467
+epoch 21/50  train_loss=0.1792 train_acc=0.9497  val_loss=0.4470 val_acc=0.8733
+epoch 22/50  train_loss=0.1837 train_acc=0.9493  val_loss=0.5127 val_acc=0.8533
+epoch 23/50  train_loss=0.1803 train_acc=0.9487  val_loss=0.4756 val_acc=0.8533
+epoch 24/50  train_loss=0.1671 train_acc=0.9523  val_loss=0.4274 val_acc=0.8867
+epoch 25/50  train_loss=0.1749 train_acc=0.9500  val_loss=0.4703 val_acc=0.8533
+epoch 26/50  train_loss=0.1650 train_acc=0.9543  val_loss=0.4605 val_acc=0.8333
+epoch 27/50  train_loss=0.1753 train_acc=0.9490  val_loss=0.4835 val_acc=0.8533
+epoch 28/50  train_loss=0.1729 train_acc=0.9483  val_loss=0.4583 val_acc=0.8200
+epoch 29/50  train_loss=0.1519 train_acc=0.9580  val_loss=0.4703 val_acc=0.8600
+epoch 30/50  train_loss=0.1556 train_acc=0.9563  val_loss=0.4848 val_acc=0.8400
+epoch 31/50  train_loss=0.1613 train_acc=0.9510  val_loss=0.4551 val_acc=0.8267
+epoch 32/50  train_loss=0.1552 train_acc=0.9580  val_loss=0.4529 val_acc=0.8667
+epoch 33/50  train_loss=0.1563 train_acc=0.9580  val_loss=0.4816 val_acc=0.8467
+epoch 34/50  train_loss=0.1528 train_acc=0.9580  val_loss=0.4328 val_acc=0.8733
+early stopping at epoch 34
+TEST acc=0.8560 f1=0.8398 auc=0.9804357270885574
+saved results\runs\convnext_base_extract_f1_s0_k0\metrics.json
