@@ -31,7 +31,6 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % placeholders the team still has to fill in
-\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
 
 \title{\textbf{Transfer Learning for Solar Panel Defect Classification:\\
 Feature Extraction, Partial Fine-Tuning and Full Fine-Tuning}}
@@ -66,7 +65,8 @@ their main weakness.
 \noindent\textbf{Keywords:} solar panel inspection; defect classification; transfer learning;
 fine-tuning; data augmentation; Grad-CAM.
 
-\noindent\textbf{Source code:} \url{https://github.com/elmehdi-gr/solar-panel-defect-classification}
+{\small\noindent\textbf{Source code:} \url{https://github.com/elmehdi-gr/solar-panel-defect-classification}\\
+\textbf{Live demo:} \url{https://huggingface.co/spaces/griguaa/solar-panel-defect-classification}\par}
 
 % ======================================================================
 \section{Introduction}
@@ -793,10 +793,13 @@ it adds 6 to 9 points over a frozen backbone for the best architectures.
 \toprule
 Student & Contribution \\
 \midrule
-El Mehdi G'RIGUAA   & \todo{tasks carried out} \\
-Ahmed TRISSI        & \todo{tasks carried out} \\
-Mohammed AICH       & \todo{tasks carried out} \\
-Moussa OMAR MERANEH & \todo{tasks carried out} \\
+El Mehdi G'RIGUAA & Project coordination. Set-up and validation of the GPU environment. Class balancing of the training data. Lead on the main experiment (four pretrained models $\times$ three strategies, 5-fold cross-validation, and the CNN from scratch) and on the hyperparameter search. Result tables and figures, and comparative analysis. Duplicate check in the demo app and its online deployment. GitHub repository. Assembly and final review of the paper. \\
+\addlinespace
+Ahmed TRISSI & Code base, with Mohammed and Moussa: project structure, data loader, model registry and training loop. Lead on the dataset analysis: near-duplicate detection, held-out test set and leakage-free, stratified 5-fold split. \\
+\addlinespace
+Mohammed AICH & Code base, with Ahmed and Moussa. Lead on the data-efficiency study (training on 10, 25, 50 and 100\% of the data) and on the robustness tests (blur, brightness, noise and rotation). \\
+\addlinespace
+Moussa OMAR MERANEH & Code base, with Ahmed and Mohammed. Lead on interpretability (Grad-CAM heatmaps of correct and wrong predictions) and on the first version of the demo application. \\
 \bottomrule
 \end{tabularx}
 \end{table}

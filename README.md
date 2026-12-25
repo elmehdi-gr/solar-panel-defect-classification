@@ -111,7 +111,7 @@ ConvNeXt-Base checkpoint, which `run_experiments.ps1` creates: see [`app/README.
 
 | Member | Tasks |
 |---|---|
-| El Mehdi G'RIGUAA | _to fill in_ |
-| Ahmed TRISSI | _to fill in_ |
-| Mohammed AICH | _to fill in_ |
-| Moussa OMAR MERANEH | _to fill in_ |
+| El Mehdi G'RIGUAA | Project coordination. Set-up and validation of the GPU environment. Class balancing of the training data. Lead on the main experiment (four pretrained models × three strategies, 5-fold cross-validation, and the CNN from scratch) and on the hyperparameter search. Result tables and figures, and comparative analysis. Duplicate check in the demo app and its online deployment. GitHub repository. Assembly and final review of the paper. |
+| Ahmed TRISSI | Code base, with Mohammed and Moussa: project structure, data loader, model registry and training loop. Lead on the dataset analysis: near-duplicate detection, held-out test set and leakage-free, stratified 5-fold split. |
+| Mohammed AICH | Code base, with Ahmed and Moussa. Lead on the data-efficiency study (training on 10, 25, 50 and 100% of the data) and on the robustness tests (blur, brightness, noise and rotation). |
+| Moussa OMAR MERANEH | Code base, with Ahmed and Mohammed. Lead on interpretability (Grad-CAM heatmaps of correct and wrong predictions) and on the first version of the demo application. |
