@@ -15,7 +15,8 @@ is a test image (a fair test). The first start indexes the photos (~1 min), then
 The cached index is enough afterwards. With neither the photos nor the index, the app still predicts
 and says that the check is off.
 
-The same file runs on Hugging Face Spaces (ZeroGPU), where a GPU is only lent during run_model().
+The same file runs on Hugging Face Spaces (ZeroGPU), where a GPU is only lent during
+run_on_gpu(). When none is available (daily quota used up), the app runs on the CPU instead.
 """
 import os
 import re
@@ -26,8 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 try:
     import spaces  # noqa: E402  (Hugging Face Spaces only; must be imported before torch)
-    gpu = spaces.GPU(duration=15)
+    gpu, ON_SPACES = spaces.GPU(duration=15), True
 except ImportError:  # any other computer
+    ON_SPACES = False
+
     def gpu(fn):
         return fn
 
@@ -47,6 +50,7 @@ LOW_CONF = 0.60  # below this top probability the app warns the user
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model, meta = load_checkpoint(CKPT, "cpu")
 model.to(device)
+cpu_model = load_checkpoint(CKPT, "cpu")[0] if ON_SPACES else None  # used when no GPU is lent
 CLASSES, SIZE, NAME = meta["class_names"], meta["image_size"], meta["model"]
 transform = get_transforms(SIZE, train=False)
 print(f"Loaded {NAME} ({meta['strategy']}) from {CKPT} on {device}")
@@ -80,14 +84,13 @@ def prepare(img: Image.Image):
     return x, rgb
 
 
-@gpu
-def run_model(x, rgb):
+def run_model(net, dev, x, rgb):
     """Class probabilities and Grad-CAM overlay of the predicted class, as numpy arrays."""
-    x = x.to(device)
+    x = x.to(dev)
     with torch.no_grad():
-        probs = torch.softmax(model(x).float(), dim=1)[0].cpu().numpy()
+        probs = torch.softmax(net(x).float(), dim=1)[0].cpu().numpy()
     try:
-        _, overlay = explain(model, NAME, x, rgb, target_class=int(probs.argmax()))
+        _, overlay = explain(net, NAME, x, rgb, target_class=int(probs.argmax()))
         cam_note = ""
     except Exception as e:  # never let a heatmap problem hide the prediction
         overlay = (rgb * 255).astype(np.uint8)
@@ -95,10 +98,25 @@ def run_model(x, rgb):
     return probs, overlay, cam_note
 
 
+@gpu
+def run_on_gpu(x, rgb):
+    return run_model(model, device, x, rgb)
+
+
+def run(x, rgb):
+    try:
+        return run_on_gpu(x, rgb)
+    except Exception as e:  # on Spaces: GPU quota used up, or GPU worker error
+        if cpu_model is None:
+            raise
+        print(f"No GPU ({type(e).__name__}: {e}), running on the CPU")
+        return run_model(cpu_model, torch.device("cpu"), x, rgb)
+
+
 def predict(img):
     if img is None:
         return None, None, "Upload a photo first."
-    probs, overlay, cam_note = run_model(*prepare(img))
+    probs, overlay, cam_note = run(*prepare(img))
     top = int(probs.argmax())
 
     msg = f"**Prediction: {CLASSES[top]}** ({probs[top]:.0%} confidence)"
