@@ -48,7 +48,8 @@ resizing, re-saving, 90° rotations and mirroring. The app then says one of thes
 - **test photo:** never seen during training, a fair test;
 - **similar photo:** possibly an edited version of a dataset photo.
 
-The check needs the dataset photos in `data/raw/` (see the main README). Without them the app still
+The check needs the dataset photos in `data/raw/` (see the main README), or the index made from them
+(`data/cache/app_hash_index.npz`, which holds only their fingerprints). Without them the app still
 predicts, and says that the check is off. The first start indexes the photos, which takes about a
 minute. A heavily cropped or edited copy can be missed.
 

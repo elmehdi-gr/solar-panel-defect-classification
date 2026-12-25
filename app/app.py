@@ -12,7 +12,10 @@ Duplicate check: every upload is compared with the dataset photos (data/splits.c
 a perceptual hash that survives resizing, re-saving, 90-degree rotations and mirroring. If the photo
 is already in the dataset, the app says whether the model was trained on it (not a fair test) or it
 is a test image (a fair test). The first start indexes the photos (~1 min), then the index is cached.
-Without the photos in data/raw the app still predicts, and says that the check is off.
+The cached index is enough afterwards. With neither the photos nor the index, the app still predicts
+and says that the check is off.
+
+The same file runs on Hugging Face Spaces (ZeroGPU), where a GPU is only lent during run_model().
 """
 import os
 import re
@@ -20,6 +23,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+try:
+    import spaces  # noqa: E402  (Hugging Face Spaces only; must be imported before torch)
+    gpu = spaces.GPU(duration=15)
+except ImportError:  # any other computer
+    def gpu(fn):
+        return fn
 
 import gradio as gr  # noqa: E402
 import numpy as np  # noqa: E402
@@ -35,7 +45,8 @@ CKPT = os.environ.get("PV_CHECKPOINT", "checkpoints/convnext_base_full_f1_s0_k0.
 LOW_CONF = 0.60  # below this top probability the app warns the user
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model, meta = load_checkpoint(CKPT, device)
+model, meta = load_checkpoint(CKPT, "cpu")
+model.to(device)
 CLASSES, SIZE, NAME = meta["class_names"], meta["image_size"], meta["model"]
 transform = get_transforms(SIZE, train=False)
 print(f"Loaded {NAME} ({meta['strategy']}) from {CKPT} on {device}")
@@ -53,7 +64,7 @@ except Exception as e:  # the app still works without the dataset, just without 
 def duplicate_note(img, predicted: str) -> str:
     """What the duplicate check found, always shown so that a missing check is never silent."""
     if index is None:
-        return ("⚠️ **Duplicate check off:** the dataset photos are not in `data/raw`, so the app cannot "
+        return ("⚠️ **Duplicate check off:** the dataset photos are not available, so the app cannot "
                 "tell whether this photo was used for training.")
     missing = len(index.df) - int(index.valid.sum())
     partial = (f" ({missing} of the {len(index.df)} dataset photos are missing from `data/raw` and were "
@@ -64,24 +75,31 @@ def duplicate_note(img, predicted: str) -> str:
 def prepare(img: Image.Image):
     """Same preprocessing as training: EXIF fix, RGB, 256x256 squash, then 224 + normalization."""
     img = ImageOps.exif_transpose(img).convert("RGB").resize((256, 256), Image.LANCZOS)
-    x = transform(img).unsqueeze(0).to(device)
+    x = transform(img).unsqueeze(0)
     rgb = np.asarray(img.resize((SIZE, SIZE), Image.BILINEAR), dtype=np.float32) / 255.0
     return x, rgb
+
+
+@gpu
+def run_model(x, rgb):
+    """Class probabilities and Grad-CAM overlay of the predicted class, as numpy arrays."""
+    x = x.to(device)
+    with torch.no_grad():
+        probs = torch.softmax(model(x).float(), dim=1)[0].cpu().numpy()
+    try:
+        _, overlay = explain(model, NAME, x, rgb, target_class=int(probs.argmax()))
+        cam_note = ""
+    except Exception as e:  # never let a heatmap problem hide the prediction
+        overlay = (rgb * 255).astype(np.uint8)
+        cam_note = f"\n\n(Heatmap unavailable: {type(e).__name__})"
+    return probs, overlay, cam_note
 
 
 def predict(img):
     if img is None:
         return None, None, "Upload a photo first."
-    x, rgb = prepare(img)
-    with torch.no_grad():
-        probs = torch.softmax(model(x).float(), dim=1)[0].cpu().numpy()
+    probs, overlay, cam_note = run_model(*prepare(img))
     top = int(probs.argmax())
-    try:
-        _, overlay = explain(model, NAME, x, rgb, target_class=top)
-        cam_note = ""
-    except Exception as e:  # never let a heatmap problem hide the prediction
-        overlay = (rgb * 255).astype(np.uint8)
-        cam_note = f"\n\n(Heatmap unavailable: {type(e).__name__})"
 
     msg = f"**Prediction: {CLASSES[top]}** ({probs[top]:.0%} confidence)"
     if probs[top] < LOW_CONF:
