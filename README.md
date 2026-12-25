@@ -1,6 +1,6 @@
 # Transfer Learning for Solar Panel Defect Classification
 
-Deep-learning project, Master ISI S3 (2025-2026), supervised by Pr. Mustapha AATILA.
+Deep-learning project, Master ISI S3 (2026-2027), supervised by Pr. Mustapha AATILA.
 
 **Team:** El Mehdi G'RIGUAA, Ahmed TRISSI, Mohammed AICH, Moussa OMAR MERANEH
 
