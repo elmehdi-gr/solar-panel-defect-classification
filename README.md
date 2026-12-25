@@ -11,6 +11,8 @@ DenseNet-201, Swin-Base, ConvNeXt-Base) are adapted with three strategies (featu
 partial fine-tuning, full fine-tuning) and compared with a CNN trained from scratch, under the same
 training conditions and with 5-fold cross-validation.
 
+**Live demo:** <https://huggingface.co/spaces/griguaa/solar-panel-defect-classification>
+
 **Paper:** [`paper/paper.pdf`](paper/paper.pdf) (LaTeX source in `paper/`)
 
 ## Results
